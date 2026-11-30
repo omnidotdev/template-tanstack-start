@@ -1,4 +1,5 @@
 import { SECURITY_HEADERS } from "@omnidotdev/providers/server";
+import { appBuildId } from "@omnidotdev/thornberry/app-update-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { nitroV2Plugin } from "@tanstack/nitro-v2-vite-plugin";
@@ -19,6 +20,8 @@ const config = defineConfig(({ command }) => ({
     host: "0.0.0.0",
   },
   plugins: [
+    // Build id an open tab compares with the deployed one (AppUpdateNotice)
+    appBuildId(),
     devtools(),
     // use `mkcert` in development
     command === "serve" && mkcert(),
