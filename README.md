@@ -20,6 +20,7 @@ This is a template repository for a frontend web application powered by [TanStac
   - [Tailwind CSS](https://tailwindcss.com) v4 with optimized class sorting
   - [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css) for Tailwind-powered animations
   - Dark/light theme support with persistent preferences
+  - Product logo, favicons, and app icons synced from the Omni catalog with `bun brand:sync`
   - Responsive design with mobile-first approach
   - Toast notifications with [Sonner](https://sonner.emilkowal.ski)
   - [Lucide React](https://lucide.dev) and [Simple Icons](https://simpleicons.org) for iconography
@@ -79,17 +80,38 @@ bun i
 bun dev
 ```
 
-### PWA (Optional Tasks)
+### Brand Kit
 
-#### Generate Icons
+The product logo, favicons, and app icons come from the Omni product catalog (omni-api owns every product logo), not from hand-kept files. `bun brand:sync` pulls the kit into `public/brand/` and the output is committed, so builds never depend on the network.
 
-Generate PWA icons:
+To set it up for a new product:
 
-```sh
-bun icons:generate
-```
+1. Set `productId` in `src/lib/config/app.config.ts` to the product's catalog id
+2. Run the sync:
 
-#### Audit
+   ```sh
+   bun brand:sync
+   ```
+
+3. Commit `public/brand/` and `public/favicon.ico`
+
+Run `bun brand:sync` again whenever the logo changes in the catalog. It skips the download when the committed kit is already current. A missing `productId`, an unknown product, or a network failure prints a warning and exits successfully, leaving the committed kit in place.
+
+The kit contains:
+
+| File | Used by |
+| --- | --- |
+| `mark.svg` | SVG favicon, header `LogoLockup`, 404 page |
+| `mark-mono.svg` | Single-color mark (only when the product has one) |
+| `mark-512.png` | Raster mark |
+| `favicon.ico` | `.ico` favicon (also copied to `public/favicon.ico` for clients that request it directly) |
+| `apple-touch-icon.png` | iOS home screen icon |
+| `icon-192.png`, `icon-512.png` | Web manifest icons |
+| `brand.json` | Product id, name, brand color, and kit version |
+
+The header's `LogoLockup` renders `/brand/mark.svg` by default, so no logo import is needed. The kit committed in this template is a placeholder until `productId` is set and the sync runs.
+
+### PWA Audit (Optional)
 
 Run a comprehensive PWA audit with [Unlighthouse](https://unlighthouse.dev):
 

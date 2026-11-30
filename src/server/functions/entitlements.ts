@@ -4,7 +4,10 @@ import { z } from "zod";
 import { billing } from "@/lib/providers";
 import { authMiddleware } from "@/server/middleware";
 
-import type { EntitlementsResponse } from "@omnidotdev/providers";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@omnidotdev/providers";
 
 const entitySchema = z.object({
   entityType: z.string(),
@@ -41,7 +44,7 @@ export const getEntitlements = createServerFn()
 export const checkEntitlement = createServerFn()
   .inputValidator((data) => checkEntitlementSchema.parse(data))
   .middleware([authMiddleware])
-  .handler(async ({ data, context }): Promise<string | null> => {
+  .handler(async ({ data, context }): Promise<EntitlementValue | null> => {
     return billing.checkEntitlement(
       data.entityType,
       data.entityId,

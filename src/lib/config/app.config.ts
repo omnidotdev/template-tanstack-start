@@ -2,6 +2,10 @@
  * Application configuration.
  */
 const app = {
+  // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`).
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
+  // ! TODO: set to this product's catalog id when the template is used
+  productId: "",
   name: "Omni TanStack Start Template",
   // Product symbol, mirrors the omni-api catalog SSOT (`catalog/products.ts`
   // `icon`). Used in the "Made with <symbol> by Omni" footer credit

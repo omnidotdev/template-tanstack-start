@@ -52,6 +52,7 @@ mock.module("@/components/core/InternalLink", () => ({
 
 // Import after mocking
 const { default: Header } = await import("./Header");
+const { default: app } = await import("@/lib/config/app.config");
 
 const renderHeader = (
   auth: {
@@ -80,6 +81,15 @@ describe("Header", () => {
 
     const header = screen.getByRole("banner");
     expect(header).toBeDefined();
+  });
+
+  test("renders the synced brand mark beside the app name", () => {
+    const { container } = renderHeader();
+
+    const homeLink = screen.getByRole("link", { name: app.name });
+    const mark = container.querySelector('img[src="/brand/mark.svg"]');
+    expect(mark).not.toBeNull();
+    expect(homeLink.contains(mark)).toBe(true);
   });
 
   test("renders pricing link", () => {

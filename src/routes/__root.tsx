@@ -113,32 +113,21 @@ export const Route = createRootRouteWithContext<{
         rel: "manifest",
         href: "/manifest.json",
       },
+      // Icons come from the synced catalog brand kit (`bun brand:sync`)
       {
         rel: "icon",
         type: "image/svg+xml",
-        href: "/favicon.svg",
+        href: "/brand/mark.svg",
       },
       // .ico fallback for surfaces that don't read SVG favicons (link previews, iMessage)
       {
         rel: "icon",
-        href: "/favicon.ico",
+        href: "/brand/favicon.ico",
         sizes: "any",
       },
       {
         rel: "apple-touch-icon",
-        href: "/img/favicon-192x192.png",
-      },
-      {
-        rel: "icon",
-        type: "image/png",
-        sizes: "32x32",
-        href: "/img/favicon-32x32.png",
-      },
-      {
-        rel: "icon",
-        type: "image/png",
-        sizes: "16x16",
-        href: "/img/favicon-16x16.png",
+        href: "/brand/apple-touch-icon.png",
       },
       {
         rel: "canonical",
