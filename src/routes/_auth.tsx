@@ -13,8 +13,11 @@ const eventsProvider = {
 };
 
 export const Route = createFileRoute("/_auth")({
-  beforeLoad: async ({ context: { auth } }) => {
-    if (!auth) throw redirect({ to: "/" });
+  beforeLoad: async ({ context: { auth }, location }) => {
+    // keep the page asked for (an email link, say) through sign-in
+    if (!auth) {
+      throw redirect({ to: "/signin", search: { redirect: location.href } });
+    }
   },
   component: AuthLayout,
 });
