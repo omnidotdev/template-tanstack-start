@@ -111,26 +111,6 @@ The kit contains:
 
 The header's `LogoLockup` renders `/brand/mark.svg` by default, so no logo import is needed. The kit committed in this template is a placeholder until `productId` is set and the sync runs.
 
-### PWA Audit (Optional)
-
-Run a comprehensive PWA audit with [Unlighthouse](https://unlighthouse.dev):
-
-```sh
-# first, start the dev server
-bun dev
-
-# in another terminal, run the audit
-bun pwa:audit
-```
-
-This crawls the entire site and runs Google Lighthouse audits on each page, providing a dashboard with:
-
-- Performance scores
-- Accessibility checks
-- Best practices
-- SEO analysis
-- PWA compliance
-
 ## Docker
 
 Build and run with Docker:
