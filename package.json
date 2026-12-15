@@ -68,7 +68,7 @@
   "dependencies": {
     "@ark-ui/react": "^5.30.0",
     "@icons-pack/react-simple-icons": "^13.8.0",
-    "@omnidotdev/providers": "github:omnidotdev/providers#v0.17.2",
+    "@omnidotdev/providers": "github:omnidotdev/providers#v0.32.0",
     "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.9.1",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/nitro-v2-vite-plugin": "^1.154.7",
