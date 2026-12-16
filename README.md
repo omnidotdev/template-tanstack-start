@@ -54,6 +54,7 @@ This is a template repository for a frontend web application powered by [TanStac
   - [TanStack Devtools](https://tanstack.com/devtools) for Query, Router, and React debugging
   - Code quality with [Biome](https://biomejs.dev) for linting and formatting
   - Git hooks with [Husky](https://typicode.github.io/husky)
+  - Spell check with [typos](https://github.com/crate-ci/typos) in CI and Git hooks
   - TypeScript strict mode with comprehensive type safety
   - [Knip](https://knip.dev) for unused dependency detection
   - Easy spin up with [Tilt](https://tilt.dev)
