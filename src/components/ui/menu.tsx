@@ -175,7 +175,7 @@ const MenuTriggerItem = ({
   </ArkMenu.TriggerItem>
 );
 
-// TODO: Dicuss passing in an Icon i.e, <Settings /> as children
+// TODO: Discuss passing in an Icon i.e, <Settings /> as children
 const MenuItemShortcut = ({
   className,
   children,

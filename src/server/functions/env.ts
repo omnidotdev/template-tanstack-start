@@ -11,7 +11,7 @@ import { createServerFn } from "@tanstack/react-start";
  *
  * Only `VITE_`-prefixed keys are public, and any key that looks like a secret
  * (key/secret/token/password) is dropped as a defensive measure so a
- * mis-prefixed credential can never leak to the client. Keys that are public
+ * wrongly prefixed credential can never leak to the client. Keys that are public
  * by design (e.g. Prism's collector key, which ships in client JS) are
  * whitelisted explicitly so the filter does not drop them.
  */
