@@ -1,6 +1,6 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM oven/bun:1.4.4-alpine AS bun
+FROM oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a AS bun
 
 # Build on the same Node image the app runs on, with Bun only installing
 # packages. Nitro traces the server's dependencies into .output using the
@@ -8,7 +8,7 @@ FROM oven/bun:1.4.4-alpine AS bun
 # built-in modules, so a dependency needing either (jsdom needs undici) is
 # left out of .output and fails on Node with "Cannot find module". The
 # runtime image also keeps native modules built for the runtime's libc
-FROM node:22-alpine AS base
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS base
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
@@ -34,7 +34,7 @@ RUN node node_modules/vite/bin/vite.js build
 # Bun doesn't properly resolve externalized Nitro packages (srvx, react-dom/server)
 # Error: Cannot find package 'srvx' from '/app/.output/server/chunks/virtual/entry.mjs'
 # Error: Cannot find module 'react-dom/server'
-FROM node:22-alpine AS runner
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 # Bake the built commit so the running commit is observable and a stale build is
