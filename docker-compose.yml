@@ -13,6 +13,7 @@ services:
       AUTH_CLIENT_SECRET: ${AUTH_CLIENT_SECRET:-}
       # Client IP headers to trust for rate limits (see .env.local.template)
       TRUSTED_PROXY_HEADERS: ${TRUSTED_PROXY_HEADERS:-none}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       # External provider URLs
       VITE_BILLING_BASE_URL: ${VITE_BILLING_BASE_URL:-}
