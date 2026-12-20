@@ -8,7 +8,7 @@ FROM oven/bun:1.4.4-alpine AS bun
 # built-in modules, so a dependency needing either (jsdom needs undici) is
 # left out of .output and fails on Node with "Cannot find module". The
 # runtime image also keeps native modules built for the runtime's libc
-FROM node:22-alpine AS base
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
@@ -34,7 +34,7 @@ RUN node node_modules/vite/bin/vite.js build
 # Bun doesn't properly resolve externalized Nitro packages (srvx, react-dom/server)
 # Error: Cannot find package 'srvx' from '/app/.output/server/chunks/virtual/entry.mjs'
 # Error: Cannot find module 'react-dom/server'
-FROM node:22-alpine AS runner
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 # Bake the built commit so the running commit is observable and a stale build is
