@@ -96,6 +96,13 @@ describe("command palette conformance", () => {
     expect(adapterSource).not.toMatch(/from\s+["']react-hotkeys-hook["']/);
   });
 
+  test("adapter binds with useHotkey, not the deprecated useHotkeys shim", () => {
+    expect(adapterSource).toMatch(
+      /\buseHotkey\(\s*GLOBAL_HOTKEYS\.toggleTheme/,
+    );
+    expect(adapterSource).not.toMatch(/\buseHotkeys\(/);
+  });
+
   test("root layout mounts the palette once", () => {
     expect(rootSource).toContain("<CommandPalette");
   });
