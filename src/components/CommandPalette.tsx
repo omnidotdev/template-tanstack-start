@@ -2,7 +2,7 @@ import { CommandPalette as CommandPaletteShell } from "@omnidotdev/thornberry/co
 import {
   GLOBAL_HOTKEYS,
   hotkeyLabel,
-  useHotkeys,
+  useHotkey,
 } from "@omnidotdev/thornberry/use-hotkeys";
 import { useNavigate, useRouteContext } from "@tanstack/react-router";
 import {
@@ -100,7 +100,7 @@ export const buildCommands = ({
  * every route. Exposes top-level navigation and the theme toggle. Built on the
  * shared Thornberry palette so every Omni app shares the same behavior; this
  * wrapper only supplies this product's own actions. The shell owns the open
- * state and the mod+k hotkey, so no local open state is needed here.
+ * state and the Mod+K hotkey, so no local open state is needed here.
  */
 const CommandPalette = () => {
   const navigate = useNavigate();
@@ -109,9 +109,9 @@ const CommandPalette = () => {
 
   const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
 
-  // App-wide theme shortcut. react-hotkeys-hook ignores form fields by default,
-  // so this never fires while typing in the palette input or any other field
-  useHotkeys(GLOBAL_HOTKEYS.toggleTheme, toggleTheme);
+  // App-wide theme shortcut. A single key never fires while a form field has
+  // focus, so typing in the palette input or any other field is unaffected
+  useHotkey(GLOBAL_HOTKEYS.toggleTheme, toggleTheme);
 
   const commands = buildCommands({
     navigate,
