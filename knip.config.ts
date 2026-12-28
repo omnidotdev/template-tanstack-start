@@ -11,6 +11,7 @@ const knipConfig: KnipConfig = {
   entry: [
     "src/routes/**/*.{ts,tsx}",
     "src/router.tsx",
+    "src/server/handlers/*.ts",
     "src/lib/graphql/graphqlFetch.ts",
   ],
   project: ["src/**/*.{ts,tsx,css}"],

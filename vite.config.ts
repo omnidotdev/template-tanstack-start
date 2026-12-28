@@ -27,6 +27,13 @@ const config = defineConfig(({ command }) => ({
     command === "serve" && mkcert(),
     nitroV2Plugin({
       preset: "node-server",
+      // Keep a 404 from an old server mid-deploy out of browser and CDN caches
+      handlers: [
+        {
+          route: "/assets/**",
+          handler: "./src/server/handlers/missingAsset.ts",
+        },
+      ],
       // Inline srvx to avoid module resolution issues with Bun runtime;
       // inline better-auth so nitro traces its subpath exports (e.g.
       // `@better-auth/utils/random`), which externalizing drops at build time.
